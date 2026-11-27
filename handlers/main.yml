@@ -1,7 +1,7 @@
 - name: collect service facts
   ansible.builtin.service_facts:
-  listen:
-    - restart syslog-ng
+  listen: restart syslog-ng
+  when: ansible_facts.services['syslog-ng'] is undefined
 
 - name: verify configuration of syslog-ng
   ansible.builtin.command:
@@ -14,5 +14,5 @@
   service:
     enabled: true
     name: syslog-ng
-    state: restarted
+    state: reloaded
   when: ansible_facts.services['syslog-ng'] is defined
