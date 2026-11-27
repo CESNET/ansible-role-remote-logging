@@ -1,3 +1,8 @@
+- name: collect service facts
+  ansible.builtin.service_facts:
+  listen:
+    - restart syslog-ng
+
 - name: verify configuration of syslog-ng
   ansible.builtin.command:
     cmd: syslog-ng -s
