@@ -14,5 +14,5 @@
   service:
     enabled: true
     name: syslog-ng
-    state: reloaded
+    state: restarted
   when: ansible_facts.services['syslog-ng'] is defined
